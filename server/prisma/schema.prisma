@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String   @map("password_hash")
+  displayName   String   @map("display_name")
+  languagePref  String   @default("zh") @map("language_pref")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  watchlistGroups  WatchlistGroup[]
+  virtualAccounts  VirtualAccount[]
+
+  @@map("users")
+}
+
+model WatchlistGroup {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  name      String
+  sortOrder Int      @default(0) @map("sort_order")
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items WatchlistItem[]
+
+  @@map("watchlist_groups")
+}
+
+model WatchlistItem {
+  id        String   @id @default(uuid())
+  groupId   String   @map("group_id")
+  symbol    String
+  sortOrder Int      @default(0) @map("sort_order")
+  addedAt   DateTime @default(now()) @map("added_at")
+
+  group WatchlistGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, symbol])
+  @@map("watchlist_items")
+}
+
+model VirtualAccount {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  name           String
+  initialCapital Float    @default(100000) @map("initial_capital")
+  currentCash    Float    @default(100000) @map("current_cash")
+  createdAt      DateTime @default(now()) @map("created_at")
+  resetCount     Int      @default(0) @map("reset_count")
+
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  holdings  PortfolioHolding[]
+  orders    TradeOrder[]
+  snapshots PortfolioSnapshot[]
+
+  @@map("virtual_accounts")
+}
+
+model PortfolioHolding {
+  id        String   @id @default(uuid())
+  accountId String   @map("account_id")
+  symbol    String
+  quantity  Float
+  avgCost   Float    @map("avg_cost")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  account VirtualAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, symbol])
+  @@map("portfolio_holdings")
+}
+
+model TradeOrder {
+  id         String    @id @default(uuid())
+  accountId  String    @map("account_id")
+  symbol     String
+  direction  String
+  orderType  String    @default("market") @map("order_type")
+  quantity   Float
+  price      Float?
+  limitPrice Float?    @map("limit_price")
+  status     String    @default("pending")
+  filledAt   DateTime? @map("filled_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  account VirtualAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@map("trade_orders")
+}
+
+model PortfolioSnapshot {
+  id            String   @id @default(uuid())
+  totalValue    Float    @map("total_value")
+  accountId     String   @map("account_id")
+  cash          Float
+  holdingsValue Float    @map("holdings_value")
+  snapshotDate  DateTime @map("snapshot_date")
+
+  account VirtualAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@map("portfolio_snapshots")
+}

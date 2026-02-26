@@ -1,0 +1,54 @@
+{
+  "tree": [
+    {
+      "id": "basics",
+      "titleEn": "Basics",
+      "titleZh": "基础知识",
+      "children": [
+        { "id": "what-are-stocks", "titleEn": "What Are Stocks?", "titleZh": "什么是股票？", "file": "basics/what-are-stocks.md" },
+        { "id": "market-structure", "titleEn": "US Market Structure", "titleZh": "美国股市结构", "file": "basics/market-structure.md" },
+        { "id": "trading-hours", "titleEn": "Trading Hours & Sessions", "titleZh": "交易时间", "file": "basics/trading-hours.md" },
+        { "id": "indices", "titleEn": "Major Indices", "titleZh": "主要指数", "file": "basics/indices.md" },
+        { "id": "stock-quotes", "titleEn": "How to Read a Stock Quote", "titleZh": "如何读懂股票行情", "file": "basics/stock-quotes.md" }
+      ]
+    },
+    {
+      "id": "analysis",
+      "titleEn": "Analysis",
+      "titleZh": "分析方法",
+      "children": [
+        {
+          "id": "technical",
+          "titleEn": "Technical Analysis",
+          "titleZh": "技术分析",
+          "children": [
+            { "id": "technical-basics", "titleEn": "Technical Analysis Basics", "titleZh": "技术分析基础", "file": "analysis/technical-basics.md" },
+            { "id": "chart-patterns", "titleEn": "Chart Patterns", "titleZh": "图表形态", "file": "analysis/chart-patterns.md" }
+          ]
+        },
+        {
+          "id": "fundamental",
+          "titleEn": "Fundamental Analysis",
+          "titleZh": "基本面分析",
+          "children": [
+            { "id": "financial-statements", "titleEn": "Understanding Financial Statements", "titleZh": "理解财务报表", "file": "analysis/financial-statements.md" },
+            { "id": "valuation-metrics", "titleEn": "Key Valuation Metrics", "titleZh": "关键估值指标", "file": "analysis/valuation-metrics.md" },
+            { "id": "sector-analysis", "titleEn": "Sector Analysis", "titleZh": "行业分析", "file": "analysis/sector-analysis.md" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practical",
+      "titleEn": "Practical Skills",
+      "titleZh": "实战技巧",
+      "children": [
+        { "id": "portfolio-building", "titleEn": "Building a Portfolio", "titleZh": "构建投资组合", "file": "practical/portfolio-building.md" },
+        { "id": "diversification", "titleEn": "Diversification", "titleZh": "分散投资", "file": "practical/diversification.md" },
+        { "id": "risk-management", "titleEn": "Risk Management", "titleZh": "风险管理", "file": "practical/risk-management.md" },
+        { "id": "buy-sell-timing", "titleEn": "When to Buy & Sell", "titleZh": "买入与卖出时机", "file": "practical/buy-sell-timing.md" },
+        { "id": "performance-measurement", "titleEn": "Performance Measurement", "titleZh": "绩效评估", "file": "practical/performance-measurement.md" }
+      ]
+    }
+  ]
+}
